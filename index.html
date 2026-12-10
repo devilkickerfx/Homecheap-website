@@ -72,6 +72,15 @@ main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
 .fx div{background:var(--bg);border-radius:12px;padding:8px 12px;font-size:14px;color:var(--mute)}
 .fx b{display:block;font-weight:600;color:var(--ink);font-size:15px}
 .md p{color:var(--mute);margin:8px 0 0}
+.md .drows{margin:6px 0 12px}
+.md .drow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:8px 2px;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px;line-height:1.45}
+.md .drow span{flex:0 0 42%;min-width:0}
+.md .drow b{flex:1;text-align:right;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.md .drow.single{display:block}
+.md .drow.single b{display:inline}
+.md .dnotes{display:grid;gap:7px;margin:12px 0 0;color:var(--mute);line-height:1.55}
+.md .dnote{overflow-wrap:anywhere}
+@media(max-width:420px){.md .drow{gap:8px}.md .drow span{flex-basis:38%}}
 .mn{position:relative}
 .mn.im{height:auto;aspect-ratio:4/3;max-height:62vh;width:100%}
 .ar{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(20,18,43,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
@@ -81,6 +90,8 @@ main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
 .md h4{margin:18px 0 4px;font-size:16px}
 .md ul{margin:0;padding-left:20px;color:var(--mute)}
 .md li{margin:2px 0}
+.md .dnotes{display:grid;gap:6px;margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--brand);background:var(--bg);border-radius:0 10px 10px 0;color:var(--ink);line-height:1.5}
+.md .dnote{overflow-wrap:anywhere}
 .mn.im{cursor:zoom-in;position:relative}
 .mn.im::after{content:"HomeCheap.my";position:absolute;right:12px;bottom:11px;font:600 13px Outfit,system-ui,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.62);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}
 .rs{display:block;margin:10px auto 0;border:0;background:transparent;color:var(--mute);font:500 15px Outfit,sans-serif;cursor:pointer;text-decoration:underline}
@@ -514,13 +525,27 @@ function drawM(){
  else{main='<div class="mn" style="background:linear-gradient('+(45+gi*40)+'deg,'+x.c+',#14122b)">'+t("photo")+t(SL[gi])+ar+'</div>'}
  for(var i=0;i<=N;i++){var v=i==N,lb=v?t("Video"):(im?g(x,"caps")[i]:t(SL[i])),st=v?'background:#0a0916':(im?'background:url('+im[i]+') center/cover':'background:linear-gradient('+(45+i*40)+'deg,'+x.c+',#14122b)');
   th+='<button data-g="'+i+'"'+(i==gi?' aria-current="true"':'')+' style="'+st+'" aria-label="'+lb+'">'+(v?'\u25b6 '+t("Video"):(im?'':lb))+'</button>'}
- var fx=spec(x).concat(g(x,"fx")||[]);
- var fh=fx.map(function(f){return '<div>'+f[0]+'<b>'+f[1]+'</b></div>'}).join("");
- function ul(a){return '<ul>'+a.map(function(s){return '<li>'+s+'</li>'}).join("")+'</ul>'}
- var body='<p>'+(g(x,"desc")||t("nodesc"))+'</p>'+(x.feat?'<h4>'+t("hfeat")+'</h4>'+ul(g(x,"feat")):'')+(x.near?'<h4>'+t("hnear")+'</h4>'+ul(g(x,"near")):'')+(x.note?'<p><b>'+g(x,"note")+'</b></p>':'');
+ function ul(a){return '<ul>'+a.map(function(s){return '<li>'+escDesc(s)+'</li>'}).join("")+'</ul>'}
+ function escDesc(v){return String(v==null?"":v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\"/g,"&quot;").replace(/'/g,"&#39;")}
+ function descHtml(raw){
+  var v=String(raw||"").replace(/\r\n?/g,"\n").trim();
+  if(!v)return '';
+  return v.split(/\n{2,}/).map(function(p){
+   var lines=p.split(/\n+/).map(function(z){return z.trim().replace(/^[📍📌🔴•·✓✔✅-]+\s*/u,"")}).filter(Boolean);
+   if(!lines.length)return '';
+   if(lines.length>1)return ul(lines);
+   return '<p>'+escDesc(lines[0])+'</p>';
+  }).join("");
+ }
+ var labels=LANG==="en"?{details:"Property Details",features:"Features",amenities:"Amenities"}:LANG==="zh"?{details:"房产详情",features:"房屋特色",amenities:"周边设施"}:{details:"Maklumat Hartanah",features:"Ciri-ciri",amenities:"Kemudahan Berdekatan"};
+ var propertyFacts=spec(x).concat(g(x,"fx")||[]).map(function(f){return f[0]+": "+f[1]});
+ var featureLines=(g(x,"feat")||[]).slice();
+ var amenityLines=(g(x,"near")||[]).slice();
+ var noteLines=String(g(x,"note")||"").replace(/\r\n?/g,"\n").split(/\n+/).map(function(z){return z.trim()}).filter(Boolean);
+ var body='<h4>'+labels.details+'</h4>'+descHtml(g(x,"desc"))+(propertyFacts.length?ul(propertyFacts):'')+(featureLines.length?'<h4>'+labels.features+'</h4>'+ul(featureLines):'')+(amenityLines.length?'<h4>'+labels.amenities+'</h4>'+ul(amenityLines):'')+(noteLines.length?'<div class="dnotes">'+noteLines.map(function(z){return '<div class="dnote">'+escDesc(z)+'</div>'}).join("")+'</div>':'');
  var adm=ADMIN?admHtml(cur):"";var calc=x.m=="sale"&&!x.sold?calcHtml(x):"";var u=pageUrl(cur),tx=encodeURIComponent(g(x,"n")+" - "+fmt(x.p)+" "+u),L=isL(cur);
  var actions='<div class="act"><button data-like="1" aria-pressed="'+L+'">'+(L?'♥ '+t("liked"):'♡ '+t("like"))+'</button><a href="https://wa.me/?text='+tx+'" target="_blank" rel="noopener">'+t("share")+'</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)+'" target="_blank" rel="noopener">Facebook</a><button data-copy="1">'+t("copy")+'</button></div>';
- $("mb").innerHTML=main+'<div class="th">'+th+'</div><div class="md"><div class="p">'+fmt(x.p)+oldP(x)+(x.m=="rent"?' <small>'+t("pm")+'</small>':(x.pu?' <small>'+t("pu")+'</small>':''))+'</div><h3>'+g(x,"n")+'</h3><div class="l">'+x.l+'</div><div class="fx">'+fh+'</div>'+body+calc+actions+agCard()+'<a class="wa" href="https://wa.me/'+WA+'?text='+msg+'"'+(x.sold?' aria-disabled="true">'+t(x.m=="rent"?"soldR2":"soldS2"):' target="_blank" rel="noopener">'+t("wa"))+'</a>'+adm+'</div>';
+ $("mb").innerHTML=main+'<div class="th">'+th+'</div><div class="md"><div class="p">'+fmt(x.p)+oldP(x)+(x.m=="rent"?' <small>'+t("pm")+'</small>':(x.pu?' <small>'+t("pu")+'</small>':''))+'</div><h3>'+g(x,"n")+'</h3><div class="l">'+x.l+'</div>'+body+calc+actions+agCard()+'<a class="wa" href="https://wa.me/'+WA+'?text='+msg+'"'+(x.sold?' aria-disabled="true">'+t(x.m=="rent"?"soldR2":"soldS2"):' target="_blank" rel="noopener">'+t("wa"))+'</a>'+adm+'</div>';
  var wf=$("wf");wf.hidden=!!x.sold;wf.href="https://wa.me/"+WA+"?text="+msg;wf.innerHTML=WAI+'<span>'+t("wa")+'</span>';
  var cu=$("mb").querySelector(".th [aria-current]");if(cu&&cu.scrollIntoView)cu.scrollIntoView({block:"nearest",inline:"center"});
 }
