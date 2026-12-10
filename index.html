@@ -79,7 +79,7 @@ main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
 .cnt{position:absolute;left:10px;bottom:10px;background:rgba(20,18,43,.65);color:#fff;font-size:13px;border-radius:999px;padding:3px 12px}
 .ph.has svg{display:none}
 .md h4{margin:18px 0 4px;font-size:16px}
-.md ul{margin:0;padding-left:20px;color:var(--mute)}\n.md .drow{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);color:var(--mute);font-size:14px}.md .drow b{color:var(--ink);font-weight:600;text-align:right}.md .drow:last-child{border-bottom:0}
+.md ul{margin:0;padding-left:20px;color:var(--mute)}
 .md li{margin:2px 0}
 .mn.im{cursor:zoom-in;position:relative}
 .mn.im::after{content:"HomeCheap.my";position:absolute;right:12px;bottom:11px;font:600 13px Outfit,system-ui,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.62);text-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}
@@ -517,23 +517,7 @@ function drawM(){
  var fx=spec(x).concat(g(x,"fx")||[]);
  var fh=fx.map(function(f){return '<div>'+f[0]+'<b>'+f[1]+'</b></div>'}).join("");
  function ul(a){return '<ul>'+a.map(function(s){return '<li>'+s+'</li>'}).join("")+'</ul>'}
- function escDesc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
- function descHtml(raw){
-  var lines=String(raw||"").replace(/\r/g,"").split("\n"),out=[],mode="",items=[];
-  function flush(){if(!items.length)return;out.push('<ul>'+items.map(function(v){return '<li>'+escDesc(v)+'</li>'}).join("")+'</ul>');items=[]}
-  lines.forEach(function(line){
-   var s=line.trim();if(!s){flush();return}
-   if(/^(maklumat hartanah|kelengkapan rumah|kemudahan berdekatan)\s*:?$/i.test(s)){
-    flush();mode=s.replace(/:$/,"");out.push('<h4>'+escDesc(mode)+'</h4>');return
-   }
-   if(/^maklumat hartanah$/i.test(mode)&&s.indexOf(":")>0){
-    flush();var p=s.indexOf(":");out.push('<div class="drow"><span>'+escDesc(s.slice(0,p).trim())+'</span><b>'+escDesc(s.slice(p+1).trim())+'</b></div>');return
-   }
-   items.push(s.replace(/^[•●▪\-*]+\s*/,""));
-  });flush();return out.join("")
- }
- var desc=g(x,"desc")||t("nodesc");
- var body=descHtml(desc)+(x.feat?'<h4>'+t("hfeat")+'</h4>'+ul(g(x,"feat")):'')+(x.near?'<h4>'+t("hnear")+'</h4>'+ul(g(x,"near")):'')+(x.note?'<p><b>'+g(x,"note")+'</b></p>':'');
+ var body='<p>'+(g(x,"desc")||t("nodesc"))+'</p>'+(x.feat?'<h4>'+t("hfeat")+'</h4>'+ul(g(x,"feat")):'')+(x.near?'<h4>'+t("hnear")+'</h4>'+ul(g(x,"near")):'')+(x.note?'<p><b>'+g(x,"note")+'</b></p>':'');
  var adm=ADMIN?admHtml(cur):"";var calc=x.m=="sale"&&!x.sold?calcHtml(x):"";var u=pageUrl(cur),tx=encodeURIComponent(g(x,"n")+" - "+fmt(x.p)+" "+u),L=isL(cur);
  var actions='<div class="act"><button data-like="1" aria-pressed="'+L+'">'+(L?'♥ '+t("liked"):'♡ '+t("like"))+'</button><a href="https://wa.me/?text='+tx+'" target="_blank" rel="noopener">'+t("share")+'</a><a href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(u)+'" target="_blank" rel="noopener">Facebook</a><button data-copy="1">'+t("copy")+'</button></div>';
  $("mb").innerHTML=main+'<div class="th">'+th+'</div><div class="md"><div class="p">'+fmt(x.p)+oldP(x)+(x.m=="rent"?' <small>'+t("pm")+'</small>':(x.pu?' <small>'+t("pu")+'</small>':''))+'</div><h3>'+g(x,"n")+'</h3><div class="l">'+x.l+'</div><div class="fx">'+fh+'</div>'+body+calc+actions+agCard()+'<a class="wa" href="https://wa.me/'+WA+'?text='+msg+'"'+(x.sold?' aria-disabled="true">'+t(x.m=="rent"?"soldR2":"soldS2"):' target="_blank" rel="noopener">'+t("wa"))+'</a>'+adm+'</div>';
