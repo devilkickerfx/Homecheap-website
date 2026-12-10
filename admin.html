@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>Admin HomeCheap</title>
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#14122b;--mute:#6b6880;--line:#e3e0f0;--brand:#5b3df5;--bi:#fff;--bad:#c62828;--ok:#1b8a4b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0e1c;--card:#1a1930;--ink:#f1effc;--mute:#a19fb8;--line:#2e2c4a;--brand:#8b78ff;--bi:#10102a;--bad:#ff8a80;--ok:#5fd68f;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+.w{max-width:680px;margin:0 auto;padding:16px}h1{font-size:22px;margin:8px 0 14px}h2{font-size:17px;margin:0 0 10px}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;margin-bottom:10px}
+input,select,textarea{width:100%;font:16px system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{resize:vertical}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:600 15px system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer}
+button.p{background:var(--brand);color:var(--bi);border-color:var(--brand)}button.d{color:var(--bad)}button:disabled{opacity:.5}
+.it{display:flex;gap:10px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.it:first-child{border-top:0}
+.it b{display:block}.it small{color:var(--mute)}.it .x{flex:1;min-width:0}.it .x b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tg{font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);margin-left:6px}
+.pics{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pic{position:relative;width:84px;height:84px}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:10px}.pic button{position:absolute;top:2px;right:2px;min-height:26px;padding:0 8px;font-size:13px}
+.pic i{position:absolute;left:4px;bottom:4px;font:600 10px system-ui;background:var(--brand);color:var(--bi);border-radius:6px;padding:1px 5px;font-style:normal}
+.er{color:var(--bad);font-size:14px;min-height:18px}.ok{color:var(--ok);font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap}[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div id="lg" class="cd" hidden><h1>Admin HomeCheap</h1>
+<label>ID<input id="u" autocomplete="username" autocapitalize="none"></label>
+<label>Kata laluan<input id="pw" type="password" autocomplete="current-password"></label>
+<div class="er" id="le"></div><button class="p" id="lb">Log masuk</button></div>
+
+<div id="ls" hidden><div class="row" style="justify-content:space-between;align-items:center"><h1>Listing</h1><div class="row"><button class="p" id="nw">+ Tambah</button><button id="lo">Keluar</button></div></div>
+<div class="cd" id="li"></div><div class="cd" id="wc"><h2>Hartanah dicari (Wanted)</h2><div id="wl"></div>
+<div class="g2"><label>Jenis<select id="wm"><option value="sale">Pembeli</option><option value="rent">Penyewa</option></select></label>
+<label>Hartanah<select id="wk"><option value="teres">Rumah teres</option><option value="semid">Rumah semi-D</option><option value="banglo">Rumah banglo</option><option value="kondo">Kondominium</option><option value="apt">Apartmen</option><option value="tbanglo">Tanah banglo</option><option value="tanah">Tanah</option><option value="kom">Hartanah komersial</option></select></label></div>
+<label>Lokasi<input id="wlo" placeholder="Contoh: Melaka"></label>
+<div class="g2"><label>Bajet min (RM)<input id="wa" inputmode="numeric"></label><label>Bajet maks (RM)<input id="wb" inputmode="numeric"></label></div>
+<div class="row"><button class="p" id="wsv">Tambah</button><button id="wcx" hidden>Batal edit</button></div><div class="er" id="we"></div>
+<small style="color:var(--mute)">Senaraikan permintaan pembeli yang sebenar sahaja. Jangan letak nama atau nombor telefon pembeli.</small></div>
+<p><a id="vw" href="/" style="color:var(--brand)">Lihat website</a></p></div>
+
+<div id="fm" hidden><h1 id="ft">Tambah listing</h1>
+<div class="cd"><h2>1. Tampal teks listing</h2><textarea id="tx" rows="7" placeholder="Tampal teks listing di sini, kemudian tekan Baca teks"></textarea>
+<div class="row" style="margin-top:8px"><button class="p" id="pr">Baca teks</button></div></div>
+<div class="cd"><h2>2. Semak maklumat</h2>
+<div class="g2"><label>Jenis iklan<select id="m"><option value="sale">Jual</option><option value="rent">Sewa</option></select></label>
+<label>Jenis hartanah<select id="t"><option>Kondominium</option><option>Teres</option><option>Semi-D</option><option>Apartmen</option><option>Banglo</option><option>Komersial</option><option value="UnderCon">Project UnderCon</option><option>Tanah</option></select></label></div>
+<label>Tajuk<input id="n"></label>
+<div class="g2"><label>Harga (RM)<input id="p" inputmode="numeric"></label><label>Harga lama (jika turun)<input id="was" inputmode="numeric"></label></div>
+<label><span><input id="pu" type="checkbox" style="width:auto"> Harga setiap lot</span></label>
+<div class="g2"><label>Negeri<input id="s"></label><label>Daerah<input id="d"></label></div>
+<label>Lokasi<input id="l"></label>
+<div class="g2"><label>Bilik tidur<input id="b" inputmode="numeric"></label><label>Bilik air<input id="r" inputmode="numeric"></label></div>
+<div class="g2"><label>Saiz binaan (kaki persegi)<input id="a" inputmode="numeric"></label><label>Luas tanah (tulis penuh)<input id="ld" placeholder="2,780 m2"></label></div>
+<label>Maklumat lain (satu baris: Label: nilai)<textarea id="fx" rows="3" placeholder="Pegangan: Freehold, Rezab Melayu"></textarea></label>
+<label>Ciri-ciri (satu baris satu ciri)<textarea id="feat" rows="3"></textarea></label>
+<label>Kemudahan berdekatan (satu baris satu)<textarea id="near" rows="3"></textarea></label>
+<label>Keterangan<textarea id="desc" rows="3"></textarea></label><label>Nota (contoh: Booking RM10,000)<input id="note"></label></div>
+<div class="cd"><h2>3. Gambar</h2><input id="fi" type="file" accept="image/*" multiple><div class="pics" id="pc"></div><small style="color:var(--mute)">Gambar pertama jadi gambar utama. Gambar dikecilkan secara automatik.</small></div>
+<div class="er" id="fe"></div><div class="row"><button class="p" id="sv">Simpan</button><button id="cn">Batal</button></div></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},items=[],cur=-1,pics=[];
+function show(v){["lg","ls","fm"].forEach(function(x){$(x).hidden=x!=v})}
+function api(m,u,b,raw){var o={method:m,credentials:"same-origin"};if(b!==undefined){if(raw){o.body=b;o.headers={"content-type":"image/jpeg"}}else{o.body=JSON.stringify(b);o.headers={"content-type":"application/json"}}}
+ return fetch(u,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok){var e=new Error(j.error||("Ralat "+r.status));e.status=r.status;throw e}return j})})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function load(){return fetch("/api/listings",{cache:"no-store"}).then(function(r){return r.json()}).then(function(a){items=a;draw();show("ls")})}
+function draw(){$("li").innerHTML=items.length?items.map(function(x,i){return '<div class="it"><div class="x"><b>'+esc(x.n)+'</b><small>RM '+x.p.toLocaleString("en-MY")+' · '+(x.m=="rent"?"Sewa":"Jual")+(x.sold?' · Sold':'')+(x.hide?' · Disorok':'')+'</small></div><button data-e="'+i+'">Edit</button><button data-s="'+i+'">'+(x.sold?"Aktifkan":"Sold")+'</button><button class="d" data-h="'+i+'">'+(x.hide?"Papar":"Sorok")+'</button></div>'}).join(""):'<small style="color:var(--mute)">Belum ada listing dari admin. Tekan + Tambah.</small>'}
+$("li").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=b.dataset.e||b.dataset.s||b.dataset.h;if(i==null)return;i=+i;
+ if(b.dataset.e!=null)return edit(i);var p=b.dataset.s!=null?{sold:!items[i].sold}:{hide:!items[i].hide};b.disabled=true;api("PATCH","/api/listing/"+i,p).then(function(r){items[i]=r.item;draw()}).catch(function(x){alert(x.message);b.disabled=false})};
+$("lb").onclick=function(){$("le").textContent="";$("lb").disabled=true;api("POST","/api/login",{u:$("u").value.trim(),p:$("pw").value}).then(function(){$("pw").value="";return Promise.all([load(),wload()])}).catch(function(e){$("le").textContent=e.message}).then(function(){$("lb").disabled=false})};
+$("pw").onkeydown=function(e){if(e.key=="Enter")$("lb").click()};
+$("lo").onclick=function(){api("POST","/api/logout").then(function(){show("lg")})};
+var F=["m","t","n","p","was","s","d","l","b","r","a","ld","note","desc"];
+function clear(){F.forEach(function(k){$(k).value=""});$("m").value="sale";$("t").value="Teres";["fx","feat","near","tx"].forEach(function(k){$(k).value=""});$("pu").checked=false;pics=[];pp();$("fe").textContent=""}
+$("nw").onclick=function(){cur=-1;clear();$("ft").textContent="Tambah listing";show("fm")};
+function edit(i){var x=items[i];cur=i;clear();F.forEach(function(k){if(x[k]!=null)$(k).value=x[k]});$("pu").checked=!!x.pu;
+ $("fx").value=(x.fx||[]).map(function(f){return f[0]+": "+f[1]}).join("\n");$("feat").value=(x.feat||[]).join("\n");$("near").value=(x.near||[]).join("\n");
+ pics=(x.img||[]).map(function(u){return{url:u,prev:u}});pp();$("ft").textContent="Edit listing";show("fm")}
+$("cn").onclick=function(){show("ls")};
+function pp(){$("pc").innerHTML=pics.map(function(p,i){return '<div class="pic"><img src="'+p.prev+'" alt="">'+(i==0?'<i>Utama</i>':'')+'<button data-x="'+i+'" aria-label="Buang">✕</button></div>'}).join("")}
+$("pc").onclick=function(e){var b=e.target.closest("[data-x]");if(b){pics.splice(+b.dataset.x,1);pp()}};
+function rs(f){return new Promise(function(ok,no){var i=new Image,u=URL.createObjectURL(f);i.onload=function(){var k=Math.min(1,1400/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(function(b){URL.revokeObjectURL(u);b?ok(b):no(new Error("Gagal"))},"image/jpeg",.82)};i.onerror=function(){no(new Error("Gambar tak boleh dibaca"))};i.src=u})}
+$("fi").onchange=function(){var fs=[].slice.call($("fi").files);$("fe").textContent="";fs.reduce(function(p,f){return p.then(function(){return rs(f).then(function(b){pics.push({blob:b,prev:URL.createObjectURL(b)});pp()})})},Promise.resolve()).catch(function(e){$("fe").textContent=e.message});$("fi").value=""};
+var ST=["Terengganu","Kelantan","Pahang","Selangor","Kuala Lumpur","Johor","Pulau Pinang","Perak","Melaka","Negeri Sembilan","Kedah","Perlis","Sabah","Sarawak","Putrajaya","Labuan"];
+function num(s){return +String(s).replace(/,/g,"")||0}
+function parse(tx){var L=tx.split(/\r?\n/).map(function(x){return x.trim()}),ne=L.filter(Boolean),o={fx:[],feat:[],near:[],desc:[]},sec="",peg="",pex="",all=tx;
+ o.n=(ne[0]||"").replace(/^[#*\s]+/,"");
+ var m=/Harga[^:\n]*:\s*RM\s*([\d,\.]+)\s*(juta|million)?/i.exec(all)||/RM\s*([\d,\.]+)\s*(juta|million)?/i.exec(all);if(m)o.p=m[2]?Math.round(parseFloat(m[1].replace(/,/g,""))*1e6):num(m[1]);
+ o.m=/\b(sewa|disewa|for rent)\b/i.test(o.n)&&!/\b(jual|dijual)\b/i.test(o.n)?"rent":"sale";
+ var ty=[["Tanah",/\btanah\b/i],["Banglo",/banglo|bungalow/i],["Semi-D",/semi-?d\b|semi detached/i],["Teres",/teres|townhouse|terrace/i],["Kondominium",/kondo|condominium/i],["Apartmen",/apartmen|apartment|studio|service[d]? residence/i],["Komersial",/kedai|komersial|shop|office|pejabat|gudang|kilang/i],["UnderCon",/undercon|dalam pembinaan|pre-?launch/i]];
+ o.t="Teres";for(var k=0;k<ty.length;k++)if(ty[k][1].test(o.n)){o.t=ty[k][0];break}
+ var lm=/^Lokasi\s*:\s*(.+)$/im.exec(all);if(lm)o.l=lm[1].trim();
+ var dm=/\bdi\s+(.+)$/i.exec(o.n);if(dm){var ps=dm[1].split(",").map(function(x){return x.trim()}).filter(Boolean);if(ps.length)o.d=ps[ps.length-1];if(!o.l)o.l=dm[1].trim()}
+ for(var i=0;i<ST.length;i++)if(new RegExp(ST[i],"i").test(all)){o.s=ST[i];break}
+ if(o.d&&o.s&&o.d.toLowerCase()==o.s.toLowerCase())o.d=(o.l||"").split(",")[0]||o.d;
+ var bm=/(\d+)\s*(?:bilik tidur|bilik|bedroom|br)\b/i.exec(all);if(bm)o.b=+bm[1];var rm=/(\d+)\s*(?:bilik air|bathroom|bath)\b/i.exec(all);if(rm)o.r=+rm[1];
+ var sm=/([\d,]{3,})\s*(?:kaki persegi|sqft|sq\.? ?ft|kps)\b/i.exec(all);if(sm)o.a=num(sm[1]);
+ if(/setiap lot|per lot/i.test(all))o.pu=1;
+ L.forEach(function(ln,ix){if(!ln||ln==o.n)return;
+  if(/^Maklumat Hartanah/i.test(ln)){sec="info";return}if(/^(Kemudahan|Berdekatan)/i.test(ln)){sec="near";return}if(/^(Ciri|Features|Spesifikasi)/i.test(ln)){sec="feat";return}
+  var bl=/^[-•*·✔✅▪]\s*(.+)$/.exec(ln),tx2=bl?bl[1].trim():ln;
+  if(/^(Harga|Lokasi)\b[^:]*:/i.test(ln))return;var bk=/^Booking[^:]*:\s*(.+)$/i.exec(ln);if(bk){o.note="Booking "+bk[1].replace(/^RM\s*/i,"RM")+".";return}
+  if(/hubungi|perunding hartanah|temujanji|whatsapp|maklumat lanjut/i.test(ln))return;
+  if(/:$/.test(ln)){sec="";return}
+  if(!bl&&sec=="near")sec="";
+  if(bl&&sec=="near"){o.near.push(tx2);return}
+  var kv=/^([^:]{2,30}):\s*(.+)$/.exec(tx2);
+  if(kv&&(bl||sec=="info")){var lb=kv[1].trim(),vl=kv[2].trim();
+   if(/^(keluasan|luas)/i.test(lb)){o.ld=vl.replace(/\s*meter persegi/i," m²");o.fx.push([o.t=="Tanah"?"Keluasan tanah":"Luas",vl])}
+   else if(/^pegangan/i.test(lb))peg=vl;else if(/^status/i.test(lb))o.fx.push(["Status",vl]);else o.fx.push([lb,vl]);return}
+  if(bl){if(/^(freehold|leasehold)/i.test(tx2)){peg=tx2;return}if(/rezab melayu|malay reserved/i.test(tx2)){pex=tx2;return}if(sec=="near"){o.near.push(tx2);return}o.feat.push(tx2);return}
+  if(tx2.length>=25&&!/^Harga/i.test(tx2))o.desc.push(tx2)});
+ if(peg||pex)o.fx.push(["Pegangan",[peg,pex].filter(Boolean).join(", ")]);
+ o.desc=o.desc.join(" ");return o}
+$("pr").onclick=function(){var o=parse($("tx").value);if(!o.n){$("fe").textContent="Tampal teks dahulu";return}$("fe").textContent="";
+ ["m","t","n","p","s","d","l","b","r","a","ld","note","desc"].forEach(function(k){if(o[k]!=null&&o[k]!=="")$(k).value=o[k]});$("pu").checked=!!o.pu;
+ $("fx").value=o.fx.map(function(f){return f[0]+": "+f[1]}).join("\n");$("feat").value=o.feat.join("\n");$("near").value=o.near.join("\n");$("n").scrollIntoView({behavior:"smooth"})};
+function ls(k){return $(k).value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
+$("sv").onclick=function(){var b=$("sv");$("fe").textContent="";var fx=ls("fx").map(function(x){var i=x.indexOf(":");return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim()]:null}).filter(Boolean);
+ var d={m:$("m").value,t:$("t").value,n:$("n").value,p:num($("p").value),was:num($("was").value),s:$("s").value,d:$("d").value,l:$("l").value,b:num($("b").value),r:num($("r").value),a:num($("a").value),ld:$("ld").value,pu:$("pu").checked,fx:fx,feat:ls("feat"),near:ls("near"),desc:$("desc").value,note:$("note").value};
+ if(cur>-1){var o=items[cur];d.sold=o.sold;d.hide=o.hide;d.c=o.c}
+ if(!d.n.trim()||!d.p){$("fe").textContent="Tajuk dan harga wajib diisi";return}
+ b.disabled=true;b.textContent="Menyimpan...";var urls=[];
+ pics.reduce(function(p,pc,i){return p.then(function(){if(pc.url){urls[i]=pc.url;return}return api("POST","/api/img",pc.blob,true).then(function(r){urls[i]=r.url})})},Promise.resolve())
+ .then(function(){d.img=urls;return cur>-1?api("PUT","/api/listing/"+cur,d):api("POST","/api/listing",d)})
+ .then(function(r){if(cur>-1)items[cur]=r.item;else items.push(r.item);draw();show("ls")})
+ .catch(function(e){if(e.status==401){show("lg")}else $("fe").textContent=e.message}).then(function(){b.disabled=false;b.textContent="Simpan"})};
+
+var W=[],wi=-1,WK={teres:"Rumah teres",semid:"Rumah semi-D",banglo:"Rumah banglo",kondo:"Kondominium",apt:"Apartmen",tbanglo:"Tanah banglo",tanah:"Tanah",kom:"Hartanah komersial"},
+WD=[{m:"sale",k:"teres",l:"Melaka",a:250000,b:300000},{m:"sale",k:"tbanglo",l:"Kuala Terengganu",a:150000,b:250000},{m:"sale",k:"banglo",l:"Ayer Keroh",a:400000,b:500000}];
+function wr(n){return n?"RM"+n.toLocaleString("en-MY"):"-"}
+function wdraw(){$("wl").innerHTML=W.length?W.map(function(x,i){return '<div class="it"><div class="x"><b>'+(x.m=="rent"?"Penyewa":"Pembeli")+' · '+esc(WK[x.k]||x.k)+'</b><small>'+esc(x.l)+' · '+wr(x.a)+' - '+wr(x.b)+(x.hide?' · Disorok':'')+'</small></div><button data-we="'+i+'">Edit</button><button data-wh="'+i+'">'+(x.hide?"Papar":"Sorok")+'</button><button class="d" data-wd="'+i+'">Padam</button></div>'}).join(""):'<small style="color:var(--mute)">Tiada permintaan. Bahagian ini tak akan dipaparkan di website.</small>'}
+function wput(){return api("PUT","/api/wanted",{items:W}).then(function(r){W=r.items;wdraw()})}
+function wload(){return fetch("/api/wanted",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){W=d&&Array.isArray(d.items)?d.items:WD.slice();wdraw()})}
+function wclr(){wi=-1;["wlo","wa","wb"].forEach(function(k){$(k).value=""});$("wsv").textContent="Tambah";$("wcx").hidden=true;$("we").textContent=""}
+$("wl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var i=+(b.dataset.we||b.dataset.wh||b.dataset.wd);
+ if(b.dataset.we!=null){var x=W[i];wi=i;$("wm").value=x.m;$("wk").value=x.k;$("wlo").value=x.l;$("wa").value=x.a||"";$("wb").value=x.b||"";$("wsv").textContent="Simpan";$("wcx").hidden=false;$("wc").scrollIntoView({behavior:"smooth",block:"end"});return}
+ if(b.dataset.wh!=null)W[i].hide=!W[i].hide;else{if(!confirm("Padam permintaan ini?"))return;W.splice(i,1)}
+ b.disabled=true;wput().catch(function(x){alert(x.message)})};
+$("wcx").onclick=wclr;
+$("wsv").onclick=function(){var x={m:$("wm").value,k:$("wk").value,l:$("wlo").value.trim(),a:num($("wa").value),b:num($("wb").value)};
+ if(!x.l){$("we").textContent="Lokasi wajib diisi";return}if(x.a&&x.b&&x.a>x.b){$("we").textContent="Bajet min lebih besar daripada maks";return}
+ if(wi>-1){x.hide=W[wi].hide;W[wi]=x}else W.push(x);$("wsv").disabled=true;
+ wput().then(wclr).catch(function(e){$("we").textContent=e.message}).then(function(){$("wsv").disabled=false})};
+api("GET","/api/me").then(function(){return Promise.all([load(),wload()])}).catch(function(){show("lg")});
+</script></body></html>
