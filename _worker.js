@@ -21,7 +21,7 @@ function norm(b){
   o.c=/^#[0-9a-f]{6}$/i.test(b.c)?b.c:"#3a7bd5";
   const img=(Array.isArray(b.img)?b.img:[]).filter(x=>/^\/img\/[a-f0-9]{16}$/.test(x)).slice(0,20);if(img.length)o.img=img;
   const fx=(Array.isArray(b.fx)?b.fx:[]).filter(f=>Array.isArray(f)&&f.length===2).map(f=>[clean(f[0]).slice(0,60),clean(f[1]).slice(0,200)]).filter(f=>f[0]&&f[1]).slice(0,20);if(fx.length)o.fx=fx;
-  const near=lines(b.near),feat=lines(b.feat);if(near.length)o.near=near;if(feat.length)o.feat=feat;
+  const info=lines(b.info).map(s=>s.replace(/\p{Extended_Pictographic}/gu,"").replace(/[*_~`]/g,"").replace(/^\s*[•-]+\s*/,"").trim()).filter(Boolean),near=lines(b.near),feat=lines(b.feat);if(info.length)o.info=info;if(near.length)o.near=near;if(feat.length)o.feat=feat;
   const desc=clean(b.desc).slice(0,1500),note=clean(b.note).slice(0,300);if(desc)o.desc=desc;if(note)o.note=note;
   if(+b.was>o.p)o.was=Math.round(+b.was);
   return o;
