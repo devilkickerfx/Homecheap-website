@@ -52,7 +52,7 @@ button.p{background:var(--brand);color:var(--bi);border-color:var(--brand)}butto
 <label>Maklumat lain (satu baris: Label: nilai)<textarea id="fx" rows="3" placeholder="Pegangan: Freehold, Rezab Melayu"></textarea></label>
 <label>Ciri-ciri (satu baris satu ciri)<textarea id="feat" rows="3"></textarea></label>
 <label>Kemudahan berdekatan (satu baris satu)<textarea id="near" rows="3"></textarea></label>
-<label>Keterangan<textarea id="desc" rows="3"></textarea></label><label>Nota (contoh: Booking RM10,000)<input id="note"></label></div>
+<label>Keterangan<textarea id="desc" rows="3"></textarea></label><div class="row" style="margin:-4px 0 10px"><button type="button" id="gd">Jana keterangan automatik</button></div><label>Nota (contoh: Booking RM10,000)<input id="note"></label></div>
 <div class="cd"><h2>3. Gambar</h2><input id="fi" type="file" accept="image/*" multiple><div class="pics" id="pc"></div><small style="color:var(--mute)">Gambar pertama jadi gambar utama. Gambar dikecilkan secara automatik.</small></div>
 <div class="er" id="fe"></div><div class="row"><button class="p" id="sv">Simpan</button><button id="cn">Batal</button></div></div>
 </div>
@@ -84,6 +84,23 @@ var ST=["Terengganu","Kelantan","Pahang","Selangor","Kuala Lumpur","Johor","Pula
 var DM={"Hulu Terengganu":"Terengganu","Kuala Terengganu":"Terengganu","Kuala Nerus":"Terengganu","Dungun":"Terengganu","Kemaman":"Terengganu","Marang":"Terengganu","Besut":"Terengganu","Setiu":"Terengganu","Kota Bharu":"Kelantan","Kuantan":"Pahang","Johor Bahru":"Johor","Ipoh":"Perak","Shah Alam":"Selangor","Subang Jaya":"Selangor","Petaling Jaya":"Selangor"};
 function num(s){var m=/\d[\d,]*(?:\.\d+)?/.exec(String(s));return m?+m[0].replace(/,/g,""):0}
 function tc(s){if(/[a-z]/.test(s))return s;var sm=/^(at|di|dan|and|of|the|in|for|dekat|ke)$/i;return s.toLowerCase().replace(/(^|[\s(\/-])(\p{L}[\p{L}']*)/gu,function(m,a,w,i){return a+(i>0&&sm.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1))})}
+function gen(o,lang,src){var en=lang=="en",tt=((o.n||"")+" "+(src||[]).join(" ")).toLowerCase(),t=o.t,
+ fv=function(re){var f=(o.fx||[]).filter(function(x){return re.test(x[0])})[0];return f?f[1]:""},
+ TL=en?{"Banglo":"bungalow","Semi-D":"semi-D house","Teres":"terrace house","Kondominium":"condominium","Apartmen":"apartment","Komersial":"commercial property","UnderCon":"development project","Tanah":"land"}:{"Banglo":"banglo","Semi-D":"rumah semi-D","Teres":"rumah teres","Kondominium":"kondominium","Apartmen":"apartmen","Komersial":"hartanah komersial","UnderCon":"projek dalam pembinaan","Tanah":"tanah"},
+ ty=/villa|vila/.test(tt)&&t=="Banglo"?"villa":(TL[t]||(en?"property":"hartanah")),
+ fl=/double[- ]storey|2[- ]?(?:storey|story|tingkat)|dua tingkat/.test(tt)?2:/triple[- ]storey|3[- ]?(?:storey|story|tingkat)|tiga tingkat/.test(tt)?3:/single[- ]storey|1[- ]?(?:storey|story|tingkat)|setingkat/.test(tt)?1:0,
+ ad=[],cap=function(x){return x.charAt(0).toUpperCase()+x.slice(1)},ss=[];
+ if(/modern|moden/.test(tt))ad.push(en?"modern":"moden");
+ if(/luxury|luxurious|mewah/.test(tt))ad.push(en?"luxurious":"mewah");else if(/exclusive|eksklusif/.test(tt))ad.push(en?"exclusive":"eksklusif");
+ if(/full(?:y)? renovated/.test(tt))ad.push("fully renovated");if(/full(?:y)? furnished/.test(tt))ad.push("fully furnished");
+ var jn=function(a){return a.length>1?a.slice(0,-1).join(", ")+(en?" and ":" dan ")+a[a.length-1]:a[0]||""};
+ if(t=="Tanah"){var st=fv(/^status$/i).toLowerCase(),ld=o.ld||fv(/^(keluasan|land)/i);
+  ss.push(en?((st?cap(st)+" land":"Land")+(ld?" measuring "+ld:"")):("Tanah"+(st?" "+st:"")+(ld?" seluas "+ld:"")))}
+ else{var b=en?cap((fl?fl+"-storey ":"")+ty):cap(ty)+(fl==1?" setingkat":fl?" "+fl+" tingkat":"");
+  if(ad.length)b+=(en?" that is ":" yang ")+jn(ad);ss.push(b)}
+ var hs=fv(/^homestay$/i);if(hs)ss.push(en?"Currently operated as a homestay at "+hs.replace(/\s*\/\s*night/i," per night"):"Sedang beroperasi sebagai homestay dengan kadar "+hs);
+ var ft=o.feat||[];(src||[]).filter(function(x){return !(/(semi-?d|banglo|bungalow|villa|teres|terrace|kondo|apartmen|apartment)/i.test(x)&&/(storey|story|tingkat|renovated|furnished|modern|luxury|mewah)/i.test(x))&&ft.indexOf(x)<0&&!(hs&&/homestay/i.test(x))}).slice(0,2).forEach(function(x){ss.push(x)});
+ return ss.filter(Boolean).map(function(x){x=x.replace(/[.\s]+$/,"");return cap(x)+"."}).join(" ")}
 function parse(tx,lang){var LB=lang=="en"?{land:"Land area",ten:"Tenure",furn:"Furnishing",stat:"Status",area:"Area"}:{land:"Keluasan tanah",ten:"Pegangan",furn:"Perabot",stat:"Status",area:"Kawasan"};
  tx=tx.normalize("NFKC").replace(/(\d)\s?m2\b/gi,"$1 m²").replace(/\r/g,"");
  var o={fx:[],feat:[],near:[],desc:[]},sec="",peg="",pex="",dsc=[],ln=[];
@@ -130,16 +147,19 @@ function parse(tx,lang){var LB=lang=="en"?{land:"Land area",ten:"Tenure",furn:"F
  if(/setiap lot|per lot/i.test(all))o.pu=1;
  var ty=[["Tanah",/^tanah\b|\btanah (bangunan|kosong|lot|pertanian|industri|komersial)\b/i],["Banglo",/banglo|bungalow|villa|vila/i],["Semi-D",/semi-?d\b|semi detached/i],["Teres",/teres|townhouse|terrace/i],["Kondominium",/kondo|condominium/i],["Apartmen",/apartmen|apartment|studio|service[d]? residence/i],["Komersial",/kedai|komersial|shop|office|pejabat|gudang|kilang/i],["UnderCon",/undercon|dalam pembinaan|pre-?launch/i]],pool=(o.th?[o.th]:[]).concat([o.n],dsc);
  o.t="Teres";outer:for(var j=0;j<pool.length;j++)for(var k=0;k<ty.length;k++)if(ty[k][1].test(pool[j])){o.t=ty[k][0];break outer}
- if(/fully furnished/i.test(rawT)&&!o.fx.some(function(f){return f[0]==LB.furn})){var ti2=-1;o.fx.forEach(function(f,i){if(f[0]==LB.ten)ti2=i});o.fx.splice(ti2+1,0,[LB.furn,"Fully furnished"])}
+ if(o.fx.some(function(f){return f[0]=="Homestay"}))dsc=dsc.filter(function(x){return !/homestay/i.test(x)});
+ var gsrc=dsc.slice();
+ if(/full(?:y)? furnished/i.test(rawT)&&!o.fx.some(function(f){return f[0]==LB.furn})){var ti2=-1;o.fx.forEach(function(f,i){if(f[0]==LB.ten)ti2=i});o.fx.splice(ti2+1,0,[LB.furn,"Fully furnished"])}
  if(dsc.length>=3){o.feat=dsc.slice(1).concat(o.feat);dsc=[dsc[0]]}
  if(o.l)o.l=tc(o.l);
- o.desc=dsc.map(function(x){return x.replace(/[.\s]+$/,"")}).join(". ")+(dsc.length?".":"");delete o.th;return o}
+ o.desc=gen(o,lang,gsrc);delete o.th;return o}
 $("pr").onclick=function(){var bm=$("tx").value.trim(),en=$("tx2").value.trim();if(!bm&&!en){$("fe").textContent="Tampal teks dahulu";return}$("fe").textContent="";
  var o=parse(bm||en,"ms");
  ["m","t","n","p","s","d","l","b","r","a","ld","note","desc"].forEach(function(k){if(o[k]!=null&&o[k]!=="")$(k).value=o[k]});$("pu").checked=!!o.pu;
  $("fx").value=o.fx.map(function(f){return f[0]+": "+f[1]}).join("\n");$("feat").value=o.feat.join("\n");$("near").value=o.near.join("\n");
  if(en){var e=parse(en,"en");LN={n:e.n,desc:e.desc,note:e.note,fx:e.fx,feat:e.feat,near:e.near};$("en").textContent="English dibaca: "+e.feat.length+" ciri, "+e.near.length+" kemudahan, "+e.fx.length+" maklumat."}
  $("n").scrollIntoView({behavior:"smooth"})};
+$("gd").onclick=function(){var fx=ls("fx").map(function(x){var i=x.indexOf(":");return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim()]:null}).filter(Boolean);$("desc").value=gen({t:$("t").value,n:$("n").value,ld:$("ld").value,fx:fx,feat:ls("feat")},"ms",[])};
 function ls(k){return $(k).value.split(/\r?\n/).map(function(x){return x.trim()}).filter(Boolean)}
 $("sv").onclick=function(){var b=$("sv");$("fe").textContent="";var fx=ls("fx").map(function(x){var i=x.indexOf(":");return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim()]:null}).filter(Boolean);
  var d={m:$("m").value,t:$("t").value,n:$("n").value,p:num($("p").value),was:num($("was").value),s:$("s").value,d:$("d").value,l:$("l").value,b:num($("b").value),r:num($("r").value),a:num($("a").value),ld:$("ld").value,pu:$("pu").checked,fx:fx,feat:ls("feat"),near:ls("near"),desc:$("desc").value,note:$("note").value};if(LN&&Object.keys(LN).length)d.L={en:LN};
