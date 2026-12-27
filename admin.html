@@ -118,7 +118,7 @@ function gen(o,lang,src){var en=lang=="en",t=o.t,nm=o.n||"",tt=(nm+" "+(src||[])
 
 function parse(tx,lang){var LB=lang=="en"?{land:"Land area",ten:"Tenure",furn:"Furnishing",stat:"Status",area:"Area"}:{land:"Keluasan tanah",ten:"Pegangan",furn:"Perabot",stat:"Status",area:"Kawasan"};
  tx=tx.normalize("NFKC").replace(/(\d)\s?m2\b/gi,"$1 m²").replace(/\r/g,"");
- var o={fx:[],feat:[],near:[],desc:[]},sec="",peg="",pex="",dsc=[],ln=[];
+ var o={fx:[],feat:[],near:[],desc:[]},sec="",peg="",pex="",dsc=[],ln=[],bsd=0,bpd=0,rsd=0;
  tx.split("\n").forEach(function(r){r=r.trim();if(!r)return;var b=/^[^\p{L}\p{N}\s*_#"']/u.test(r),t=r.replace(/[*_~`]+/g,"").replace(/^[^\p{L}\p{N}(]+/u,"").replace(/[\p{Extended_Pictographic}\s]+$/u,"").trim();if(t)ln.push({b:b,t:t})});
  var isH=function(x){return !x.b||/:$/.test(x.t)};
  var hd=function(t){t=t.replace(/:$/,"").toLowerCase();if(t.length>40)return"";if(/^(maklumat( hartanah| rumah)?|property (info|information|details?))$/.test(t))return"info";if(/^(kelengkapan|ciri-?ciri|features|spesifikasi|kelebihan|kemudahan rumah|what\W?s included|inclusions?|included)/.test(t))return"feat";if(/^(kemudahan( di| sekitar)? berdekatan|kemudahan sekitar|berdekatan|lokasi strategik|amenities|nearby( amenities| facilities)?|near(by)? places)$/.test(t))return"near";return""};
@@ -145,11 +145,11 @@ function parse(tx,lang){var LB=lang=="en"?{land:"Land area",ten:"Tenure",furn:"F
    if(/^(keluasan|luas)\s*(rumah|binaan|bina|bangunan)|built-?up/i.test(lb)){var n=num(vl);o.a=/m²|meter/i.test(vl)?Math.round(n*10.764):n;return}
    if(/^(keluasan|luas|land area|lot size)/i.test(lb)){o.ld=vl.replace(/\s*meter persegi/i," m²");o.fx.push([LB.land,vl]);return}
    if(/^pegangan|^tenure/i.test(lb)){peg=vl;return}if(/^(lokasi|location)$/i.test(lb)){o.l=vl;return}
-   if(/^(jenis|type)$/i.test(lb)){o.th=vl;return}if(/^(bilik tidur|bilik|bedrooms?|rooms?)$/i.test(lb)){o.b=num(vl);return}if(/^(bilik air|bathrooms?)$/i.test(lb)){o.r=num(vl);return}
+   if(/^(jenis|type)$/i.test(lb)){o.th=vl;return}if(/^(bilik tidur|bilik|bedrooms?|rooms?)$/i.test(lb)){if(/tidur|bedroom/i.test(lb)){o.b=num(vl);bsd=1}else if(!bsd&&!bpd){o.b=num(vl);bpd=1}return}if(/^(bilik air|bathrooms?)$/i.test(lb)){if(!rsd){o.r=num(vl);rsd=1}return}
    if(/^(perabot|furnishing|furnished)$/i.test(lb)){o.fx.push([LB.furn,vl]);return}if(/^(kawasan|area)$/i.test(lb)){o.fx.push([LB.area,vl]);return}
    if(/^status/i.test(lb)){o.fx.push([LB.stat,vl]);return}
    if(sec=="feat"){o.feat.push(t);return}o.fx.push([lb,vl]);return}
-  if(t.length<45&&(/(\d+)\s*(?:bilik tidur|bilik(?!\s*air)|bedrooms?|rooms?|br)\b/i.test(t)||/(\d+)\s*(?:bilik air|bathrooms?|bath)\b/i.test(t))&&sec!="feat"){var bm=/(\d+)\s*(?:bilik tidur|bilik(?!\s*air)|bedrooms?|rooms?|br)\b/i.exec(t),rm=/(\d+)\s*(?:bilik air|bathrooms?|bath)\b/i.exec(t);if(bm)o.b=+bm[1];if(rm)o.r=+rm[1];return}
+  if(t.length<45&&(/(\d+)\s*(?:bilik tidur|bilik(?!\s*air)|bedrooms?|rooms?|br)\b/i.test(t)||/(\d+)\s*(?:bilik air|bathrooms?|bath)\b/i.test(t))&&sec!="feat"){var bs=/(\d+)\s*(?:bilik tidur|bedrooms?)\b/i.exec(t),bp=/(\d+)\s*(?:bilik|rooms?|br)\b(?!\s*(?:air|stor|pembantu|tamu|makan|dapur|solat|sembahyang|mandi|rehat|tetamu|bacaan|basuh|tidur|utama|tambahan))/i.exec(t),rm=/(\d+)\s*(?:bilik air|bathrooms?|bath)\b/i.exec(t);if(bs){if(!bsd){o.b=+bs[1];bsd=1}}else if(bp&&!bsd&&!bpd){o.b=+bp[1];bpd=1}if(rm&&!rsd){o.r=+rm[1];rsd=1}return}
   if(/^(freehold|leasehold)/i.test(t)){peg=t;return}
   if(/^(rezab melayu|malay reserved|open title|tanah bumiputera)/i.test(t)&&t.length<30){pex=t;return}
   if(/^lokasi\s+di\s+/i.test(t)){if(!o.l)o.l=t.replace(/^lokasi\s+di\s+/i,"");return}

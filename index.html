@@ -98,6 +98,7 @@ main{max-width:1000px;margin:0 auto;padding:24px 16px 40px}
 .cmpb[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
 .cb{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:8px;font-size:14px;max-width:560px;margin:0 auto}
 .cb[hidden]{display:none}
+.hascmp .wf{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 .cb span{flex:1}
 .cb button{border:0;border-radius:999px;padding:8px 14px;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer}
 #cbo{background:var(--brand);color:var(--brand-ink)}
@@ -236,6 +237,8 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:0 16px 96px}
 #m:not([hidden])~#wfs{display:none}
 .wf{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font:600 15px Outfit,system-ui,sans-serif;border-radius:999px;padding:12px 18px 12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
 .wf[hidden]{display:none}
+.wf{transition:bottom .2s ease}
+body:has(#cb:not([hidden])) .wf{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .wf svg{width:24px;height:24px;flex:none;fill:#fff}
 .hr{display:flex;align-items:center;gap:10px}
 .wkb{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 13px Outfit,system-ui,sans-serif;cursor:pointer}
@@ -566,7 +569,7 @@ function bdg(x){var s=(isNew(x)?'<span class="nw">'+t("new")+'</span>':'')+(x.wa
 function cmpBtn(x){var i=D.indexOf(x),on=CMP.indexOf(i)>-1;return '<button class="cmpb" data-cmp="'+i+'" aria-pressed="'+on+'">'+(on?'\u2713 ':'+ ')+t("cmp")+'</button>'}
 function oldP(x){return x.was>x.p?' <s>'+fmt(x.was)+'</s>':''}
 function toggleCmp(i){var k=CMP.indexOf(i);if(k>-1)CMP.splice(k,1);else{CMP.push(i);if(CMP.length>3)CMP.shift()}render()}
-function cbar(){var b=$("cb");b.hidden=!CMP.length;if(!CMP.length)return;$("cbt").textContent=t("cmpsel").replace("{n}",CMP.length);$("cbo").textContent=t("cmpgo");$("cbo").disabled=CMP.length<2}
+function cbar(){var b=$("cb");b.hidden=!CMP.length;document.body.classList.toggle("hascmp",!!CMP.length);var fb=CMP.length?"calc(84px + env(safe-area-inset-bottom,0px))":"";["wf","wfs"].forEach(function(id){var e=$(id);if(e){if(fb)e.style.setProperty("bottom",fb,"important");else e.style.removeProperty("bottom")}});if(!CMP.length)return;$("cbt").textContent=t("cmpsel").replace("{n}",CMP.length);$("cbo").textContent=t("cmpgo");$("cbo").disabled=CMP.length<2}
 function cmpOpen(){var xs=CMP.map(function(i){return D[i]});
  var rows=[[t("price"),function(x){return fmt(x.p)+oldP(x)+(x.m=="rent"?' <small>'+t("pm")+'</small>':(x.pu?' <small>'+t("pu")+'</small>':''))}],[t("mtype"),function(x){return t("ty_"+x.t)}],[t("loc"),function(x){return x.l}],[t("mbeds"),function(x){return x.t=="Tanah"?"-":x.b}],[t("mbaths"),function(x){return x.t=="Tanah"?"-":x.r}],[t("msize"),function(x){return x.t=="Tanah"?(x.ld||"-"):x.a.toLocaleString("en-MY")+" "+t("msq")}],[t("ppsf"),function(x){return x.m=="sale"&&x.a?fmt(Math.round(x.p/x.a)):"-"}]];
  var th='<tr><th></th>'+xs.map(function(x){var i=D.indexOf(x);return '<th><div class="cpi" style="background:'+(x.img?'url('+x.img[0]+')':'linear-gradient(135deg,'+x.c+',#14122b)')+';background-size:cover;background-position:center"></div>'+g(x,"n")+'<br><button class="go" data-view="'+i+'">'+t("view")+'</button></th>'}).join("")+'</tr>';
@@ -586,7 +589,7 @@ function admHtml(i){return '<div class="adm"><h4>'+t("agt")+'</h4><div class="ac
 function bu(s){return String(s).replace(/[A-Za-z0-9]/g,function(c){var n=c.charCodeAt(0);return String.fromCodePoint(n>=97?0x1D41A+n-97:n>=65?0x1D400+n-65:0x1D7CE+n-48)})}
 function tidyT(n){var s=String(n||"").replace(/[\[\]]/g,"").replace(/!+/g,"").replace(/\s+/g," ").trim(),up=(s.match(/[A-Z]/g)||[]).length,lo=(s.match(/[a-z]/g)||[]).length;if(up>lo*.6)s=s.toLowerCase().replace(/(^|[\s(\/-])(\p{L})/gu,function(m,a,b){return a+b.toUpperCase()});return s}
 function ncat(p){return /sekolah|\bsk\b|\bsmk|\bsmka|\bsjk|tadika|school|univers|uitm|umt|unisza|kolej|college/i.test(p)?"s":/masjid|surau|mosque/i.test(p)?"m":/klinik|hospital|clinic|farmasi|pharmacy/i.test(p)?"h":/kedai|pasaraya|pasar|mall|hypermarket|bazar|7-eleven|mydin|giant|econsave|market|bank|bsn|petrol|petron|shell/i.test(p)?"k":/jalan|highway|lebuhraya|lpt|plus|ecr|tol\b/i.test(p)?"j":/pantai|beach/i.test(p)?"p":/bandar|pekan|town|city|airport|lapangan terbang|drawbridge/i.test(p)?"b":"x"}
-function nlist(x){return (g(x,"near")||[]).map(function(s){var m=/^(\d+(?:[.,]\d+)?)\s*(m|km|meter|minit|min|jam|minutes?|mins?|hours?)\s+(?:ke|to|dari|from)\s+(.+)$/i.exec(s);return m?{t:m[1]+(/^(m|km)$/i.test(m[2])?"":" ")+m[2],p:m[3].replace(/^the /i,"").replace(/\s*[,;]\s*$/,""),k:ncat(m[3])}:null}).filter(Boolean)}
+function nlist(x){return (g(x,"near")||[]).map(function(s){var m=/^(\d+(?:[.,]\d+)?)\s*(m|km|meter|minit|min|jam|minutes?|mins?|hours?)\s+(?:ke|to|dari|from)\s+(.+)$/i.exec(s);return m?{t:m[1]+(/^(m|km)$/i.test(m[2])?"":" ")+m[2].toLowerCase(),p:m[3].replace(/^the /i,"").replace(/\s*[,;]\s*$/,""),k:ncat(m[3])}:null}).filter(Boolean)}
 function amen(x){var n=nlist(x),pk=[],seen={},ar=String(x.l||x.d||"").split(",")[0].trim(),tn=x.t=="Tanah",kom=x.t=="Komersial",nm=tn?"tanah ini":kom?"unit ini":"rumah ini";
  n.forEach(function(e){if(pk.length<3&&!seen[e.k]){seen[e.k]=1;pk.push(e)}});n.forEach(function(e){if(pk.length<3&&pk.indexOf(e)<0)pk.push(e)});
  if(!pk.length)return cap1(nm)+(ar?" terletak di "+ar:"")+".";
@@ -598,7 +601,7 @@ function adText(i){return bm(function(){var x=D[i],rent=x.m=="rent",a=[],ti=tidy
  spec(x).concat(g(x,"fx")||[]).forEach(function(f){a.push("\u2022 "+f[0]+": "+(/^(pegangan|tenure)$/i.test(f[0])?String(f[1]).replace(/,\s*(?=rezab|malay|open|bumi)/i," & "):f[1]))});
  if(x.near&&x.near.length){a.push("",bu("Kemudahan Berdekatan"));g(x,"near").forEach(function(s){a.push("\u2022 "+s)})}
  if(x.note)a.push("",g(x,"note"));
- a.push("","\u260e\ufe0fUntuk keterangan lanjut, https://wa.me/"+WA+"?text="+encodeURIComponent("Hi, saya berminat dengan "+ti),"\ud83d\uddff"+AG.n+"("+AG.ren+")","\ud83c\udfe2"+AG.f+" \u2022("+AG.ssm+")\u2022 "+String(AG.reg).replace(/\s*\u00b7\s*/g," \u2022 "));
+ a.push("","\u260e\ufe0fUntuk keterangan lanjut, https://wa.me/"+WA+"?text="+encodeURIComponent(t("msg")+g(x,"n")),"\ud83d\uddff"+AG.n+"("+AG.ren+")","\ud83c\udfe2"+AG.f+" \u2022("+AG.ssm+")\u2022 "+String(AG.reg).replace(/\s*\u00b7\s*/g," \u2022 "));
  return a.join("\n")})}
 function copyTxt(s,b,key){function ok(){b.textContent=t("copied");setTimeout(function(){b.textContent=t(key)},1500)}
  function fb(){var ta=document.createElement("textarea");ta.value=s;document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);if(r)ok();else b.textContent=t("cfail")}
